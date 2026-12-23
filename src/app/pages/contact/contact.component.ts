@@ -43,8 +43,15 @@ import { company } from '../../data/site-data';
             @if (message.invalid && (message.dirty || message.touched)) {<span class="mt-1 block text-xs font-normal text-red-600">Wpisz treść wiadomości.</span>}
           </label>
         </div>
+        <div class="mt-6 flex items-start gap-3">
+          <input id="privacyConsent" name="consent" type="checkbox" [(ngModel)]="form.consent" required class="mt-1 h-4 w-4 shrink-0 accent-brand-600" />
+          <p class="text-sm leading-6 text-slate-600">
+            <label for="privacyConsent" class="cursor-pointer">Potwierdzam, że zapoznałem(-am) się z treścią</label>
+            <a routerLink="/polityka-prywatnosci" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-700 underline underline-offset-2"> Polityki prywatności</a>.
+          </p>
+        </div>
         <button [disabled]="!contactForm.valid" class="mt-7 w-full rounded-full bg-brand-600 px-7 py-4 text-sm font-bold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40">Wyślij wiadomość →</button>
-        <p class="mt-4 text-sm leading-6 text-slate-500">Kliknięcie przycisku otworzy program pocztowy z przygotowaną wiadomością. Zostanie ona wysłana dopiero po zatwierdzeniu jej w tym programie. <a routerLink="/polityka-prywatnosci" class="font-semibold text-brand-700 underline underline-offset-2">Polityka prywatności</a></p>
+        <p class="mt-4 text-sm leading-6 text-slate-500">Kliknięcie przycisku otworzy program pocztowy z przygotowaną wiadomością. Zostanie ona wysłana dopiero po zatwierdzeniu jej w tym programie. Jeśli aplikacja pocztowa się nie otworzy, ustaw ją jako domyślną aplikację pocztową w ustawieniach urządzenia lub wyślij wiadomość bezpośrednio na <a [href]="'mailto:' + company.email" class="font-semibold text-brand-700 underline underline-offset-2">{{ company.email }}</a>.</p>
         @if (submitted) {<p role="status" class="mt-4 rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-700">Powinna otworzyć się aplikacja pocztowa z przygotowaną wiadomością. Wyślij ją, aby przekazać zapytanie.</p>}
       </form>
     </div></section>
