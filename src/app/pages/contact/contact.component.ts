@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { company } from '../../data/site-data';
 
 @Component({
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   template: `
     <section class="bg-gradient-to-br from-brand-50 to-white py-4"><div class="container-shell"><p class="text-xs font-extrabold uppercase tracking-[.18em] text-brand-600">Kontakt</p><h1 class="mt-4 text-[clamp(2.25rem,3.5vw,4.75rem)] font-extrabold tracking-tight text-ink sm:text-[clamp(2.5rem,4.2vw,5.5rem)]">Porozmawiajmy o Twojej inwestycji</h1><p class="mt-6 max-w-[70ch] text-lg leading-8 text-slate-600">Opowiedz nam, jakiej myjni szukasz. Skontaktujemy się, aby omówić możliwe rozwiązania.</p></div></section>
     <section class="section-space"><div class="container-shell grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
@@ -23,16 +24,8 @@ import { company } from '../../data/site-data';
             </p>
             <p>
               <span class="block text-xs text-slate-400">Adres</span>
-              <a class="mt-1 inline-block font-bold" href="https://maps.google.com/?q=ul.+Tokarska+12,+44-151+Gliwice" target="_blank">{{ company.address }}</a>
+              <a class="mt-1 inline-block font-bold" href="https://maps.google.com/?q=ul.+Tokarska+12,+44-151+Gliwice" target="_blank" rel="noopener noreferrer">{{ company.address }}</a>
             </p>
-            <iframe
-              class="h-56 w-full rounded-2xl border-0"
-              src="https://maps.google.com/maps?q=Tokarska%2012%2C%2044-151%20Gliwice&output=embed"
-              title="Mapa dojazdu: Tokarska 12, 44-151 Gliwice"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen>
-            </iframe>
           </div>
         </div>
       </div>
@@ -51,6 +44,7 @@ import { company } from '../../data/site-data';
           </label>
         </div>
         <button [disabled]="!contactForm.valid" class="mt-7 w-full rounded-full bg-brand-600 px-7 py-4 text-sm font-bold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40">Wyślij wiadomość →</button>
+        <p class="mt-4 text-sm leading-6 text-slate-500">Kliknięcie przycisku otworzy program pocztowy z przygotowaną wiadomością. Zostanie ona wysłana dopiero po zatwierdzeniu jej w tym programie. <a routerLink="/polityka-prywatnosci" class="font-semibold text-brand-700 underline underline-offset-2">Polityka prywatności</a></p>
         @if (submitted) {<p role="status" class="mt-4 rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-700">Powinna otworzyć się aplikacja pocztowa z przygotowaną wiadomością. Wyślij ją, aby przekazać zapytanie.</p>}
       </form>
     </div></section>

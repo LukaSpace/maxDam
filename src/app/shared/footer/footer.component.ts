@@ -7,26 +7,24 @@ import { company } from '../../data/site-data';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <footer class="bg-ink text-white">
-      <div class="container-shell grid gap-10 py-8 md:grid-cols-[1.3fr_1fr_1fr] 2xl:gap-16">
-        <div>
-          <div class="flex items-end gap-3">
+    <footer class="bg-ink text-white py-4">
+      <div class="container-shell flex flex-col gap-4 py-4 md:flex-row md:justify-between">
+        <div class="flex flex-col gap-4">
+          <div class="flex h-12 items-end gap-3">
             <img src="assets/logo.png" alt="Logo Max-Dam" class="h-12 w-auto brightness-0 invert">
             <span class="font-bold text-lg">{{company.name}}</span>
           </div>
-          <p class="mt-4 max-w-sm text-sm leading-7 text-slate-300">{{company.tagline}}</p>
-        </div>  
-
-        <div>
-          
+          <p class="max-w-sm text-sm leading-7 text-slate-300">{{company.tagline}}</p>
+          <a routerLink="/polityka-prywatnosci" class="text-sm font-semibold text-slate-300 underline-offset-4 hover:text-white hover:underline">Polityka prywatności</a>
         </div>
 
-        <div>
-          <h3 class="mb-4 font-bold">Kontakt</h3>
-          <p class="mb-2 text-sm text-slate-300">Telefon: <a href="tel:+48668401280" class="text-white inline-block font-bold">{{ company.phone }}</a></p>
-          <p class="mb-2 text-sm text-slate-300">E-mail: <a href="mailto:damczm@wp.pl" class="text-white inline-block font-bold">{{ company.email }}</a></p>
-          <p class="text-sm text-slate-300">Adres: <a class="text-white inline-block font-bold" href="https://maps.google.com/?q=ul.+Tokarska+12,+44-151+Gliwice" target="_blank">{{ company.address }}</a></p>
-          
+        <div class="flex flex-col gap-4">
+          <h3 class="flex h-12 items-end font-bold text-lg">Kontakt</h3>
+          <div>
+            <p class="mb-2 text-sm leading-7 text-slate-300">Telefon: <a href="tel:+48668401280" class="text-white inline-block font-bold">{{ company.phone }}</a></p>
+            <p class="mb-2 text-sm text-slate-300">E-mail: <a href="mailto:damczm@wp.pl" class="text-white inline-block font-bold">{{ company.email }}</a></p>
+            <p class="text-sm text-slate-300">Adres: <a class="text-white inline-block font-bold" href="https://maps.google.com/?q=ul.+Tokarska+12,+44-151+Gliwice" target="_blank" rel="noopener noreferrer">{{ company.address }}</a></p>
+          </div>
         </div>
       </div>
 

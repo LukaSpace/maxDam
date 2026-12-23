@@ -21,18 +21,17 @@ export const routes: Routes = [
     path: 'oferta/myjnie-ciezarowe',
     loadComponent: () => import('./pages/truck-wash/truck-wash.component').then(m => m.TruckWashComponent)
   },
-  // {
-  //   path: 'oferta/:slug',
-  //   loadComponent: () => import('./pages/product-detail/product-detail.component').then(m => m.ProductDetailComponent)
-  // },
   {
     path: 'oferta/:slug',
-    redirectTo: 'w-budowie',
-    pathMatch: 'full'
+    loadComponent: () => import('./pages/product-detail/product-detail.component').then(m => m.ProductDetailComponent)
   },
   {
     path: 'kontakt',
     loadComponent: () => import('./pages/contact/contact.component').then(m => m.ContactComponent)
+  },
+  {
+    path: 'polityka-prywatnosci',
+    loadComponent: () => import('./pages/privacy-policy/privacy-policy.component').then(m => m.PrivacyPolicyComponent)
   },
   {
     path: 'w-budowie',

@@ -81,7 +81,7 @@ import { RouterLink } from '@angular/router';
                 <div class="hero-flip relative w-full h-[23rem] sm:h-[31rem] lg:h-[27rem] xl:h-[30rem] 2xl:h-[40rem] 3xl:h-[46rem] rounded-[2rem] sm:rounded-[2.6rem]"
                      [class.is-flipped]="flipped()">
                   <!-- Front -->
-                  <div class="hero-face absolute inset-0 overflow-hidden rounded-[2rem] border-[0.4375rem] border-white bg-brand-100 shadow-[0_30px_85px_rgba(7,88,143,.22)] sm:rounded-[2.6rem]">
+                  <div class="hero-face absolute inset-0 overflow-hidden rounded-[2rem] bg-brand-100 shadow-[0_30px_85px_rgba(7,88,143,.22)] sm:rounded-[2.6rem]">
                     <div class="hero-parallax-media absolute inset-0">
                       <picture class="block h-full w-full">
                         <source type="image/avif" srcset="assets/images/ceccato-cl200-480.avif 480w, assets/images/ceccato-cl200-720.avif 720w, assets/images/ceccato-cl200-964.avif 964w" sizes="(max-width: 64rem) 100vw, 55vw" />
@@ -99,7 +99,7 @@ import { RouterLink } from '@angular/router';
                     </div>
                   </div>
                   <!-- Back -->
-                  <div class="hero-face hero-back absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[2rem] border-[0.3rem] border-white bg-gradient-to-br from-[#0a3d65] via-[#07588f] to-[#061e37] p-7 text-white shadow-[0_30px_85px_rgba(7,88,143,.22)] sm:rounded-[2.6rem] sm:p-10">
+                  <div class="hero-face hero-back absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0a3d65] via-[#07588f] to-[#061e37] p-7 text-white shadow-[0_30px_85px_rgba(7,88,143,.22)] sm:rounded-[2.6rem] sm:p-10">
                     <div>
                       <p class="text-xs font-bold uppercase tracking-[.2em] text-sky-200">Myjnia pojazdów osobowych</p>
                       <h3 class="mt-5 text-4xl font-extrabold tracking-tight sm:text-6xl">CL 203</h3>
